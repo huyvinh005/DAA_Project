@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CVRP Local Demo</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>CVRP Local Demo</h1>
+    <p class="subtitle">Design and Analysis Algorithm - Demo so sánh Greedy / Clarke-Wright / Sweep</p>
+
+    <section class="card">
+      <h2>1) Chọn dữ liệu</h2>
+      <div class="grid">
+        <label>Nguồn dữ liệu
+          <select id="source">
+            <option value="random">Random</option>
+            <option value="cvrplib">CVRPLIB</option>
+          </select>
+        </label>
+
+        <label>Preset random
+          <select id="preset">
+            {% for p in random_presets %}
+            <option value="{{ p.n_customers }}|{{ p.capacity }}|{{ p.seed }}">{{ p.name }} (n={{ p.n_customers }}, cap={{ p.capacity }}, seed={{ p.seed }})</option>
+            {% endfor %}
+          </select>
+        </label>
+
+        <label>File CVRPLIB
+          <select id="vrp_file">
+            {% for f in vrp_files %}
+            <option value="{{ f }}">{{ f }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2) Chạy thuật toán</h2>
+      <div class="grid">
+        <label>Thuật toán
+          <select id="algorithm">
+            {% for a in algorithms %}
+            <option value="{{ a }}">{{ a }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button id="btnSolve">Chạy 1 thuật toán</button>
+        <button id="btnCompare">So sánh cả 3</button>
+      </div>
+
+    </section>
+
+    <section class="card">
+      <h2>3) Kết quả số liệu</h2>
+      <div id="meta" class="meta">Chưa có kết quả</div>
+      <table id="resultTable">
+        <thead>
+          <tr>
+            <th>Algorithm</th>
+            <th>Time (ms)</th>
+            <th>Cost</th>
+            <th>Valid Capacity</th>
+            <th>Vehicles</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>4) Trực quan tuyến đường</h2>
+      <p class="hint">Run 1 thuật toán: hiển thị route của thuật toán đã chọn. Compare: chọn thuật toán trong dropdown bên dưới để xem route tương ứng.</p>
+      <div class="grid route-selector">
+        <label>Xem route theo thuật toán
+          <select id="routeAlgorithm" disabled>
+            <option value="">Chưa có dữ liệu compare</option>
+          </select>
+        </label>
+      </div>
+      <canvas id="routeCanvas" width="900" height="500"></canvas>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
